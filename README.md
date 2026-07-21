@@ -1,6 +1,6 @@
-# Cabelo de Volta em 90 Dias — Landing Page
+# Cabelo de Volta em 90 Dias — Landing Page + Ebook
 
-Landing page do ebook **Cabelo de Volta em 90 Dias**, por Lidy Capilar.
+Landing page e ebook digital **Cabelo de Volta em 90 Dias**, por Lidy Capilar.
 
 ## Sobre
 
@@ -8,11 +8,12 @@ Página de vendas responsiva para o ebook de saúde capilar, com método de duas
 
 ## Deploy
 
-Deploy automático via Vercel a partir do branch `main`.
+Deploy automático da landing page via Vercel a partir do branch `main`.
 
 ## Estrutura
 
 - `index.html` — Landing page principal
+- `ebook/ebook_cabelo_de_volta_90_dias.html` — Ebook digital (PDF-ready)
 
 ## Autora
 

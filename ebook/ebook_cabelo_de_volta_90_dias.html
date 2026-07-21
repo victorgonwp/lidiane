@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cabelo de Volta em 90 Dias — Por Lidy Capilar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════
+   SISTEMA DE DESIGN — CABELO DE VOLTA EM 90 DIAS
+   Regra de ouro: os mesmos elementos se repetem de forma
+   idêntica em todas as páginas. Nada de variação aleatória.
+
+   PALETA (única, sem exceções):
+   - Verde-oliva profundo ..... #35401F  (estrutura, títulos)
+   - Verde-oliva médio ........ #55632F  (apoio)
+   - Dourado .................. #C19A3F  (acento, números, detalhes)
+   - Dourado claro ............ #DDBE7A  (acento sobre fundo escuro)
+   - Champagne ................ #F7F0E1  (fundos de destaque)
+   - Papel .................... #FCF9F2  (fundo da página)
+   - Texto .................... #3D3A33  (corpo)
+   - Texto suave .............. #5C5548
+
+   TIPOGRAFIA (4 tamanhos, sem exceções):
+   - Título de capítulo ....... 34pt Playfair
+   - Subtítulo/itálico ........ 15pt Playfair itálico
+   - Corpo .................... 12.5pt Lato (17px)
+   - Legenda/rótulo ........... 9pt Lato uppercase espaçado
+═══════════════════════════════════════════════════════ */
+
+:root {
+  --olive:      #35401F;
+  --olive-mid:  #55632F;
+  --gold:       #C19A3F;
+  --gold-soft:  #DDBE7A;
+  --champagne:  #F0E6D0;
+  --champagne-deep: #E6D9BE;
+  --paper:      #F5EFE0;
+  --ink:        #2E2B24;
+  --ink-soft:   #5C5548;
+  --line:       #D9CEB8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Lato', sans-serif;
+  background: #C8C0B0;
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* ── PÁGINA A4 ── */
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(193,154,63,.07) 0%, transparent 55%),
+    radial-gradient(ellipse at 0% 100%, rgba(53,64,31,.05) 0%, transparent 50%),
+    linear-gradient(175deg, #FAF4E8 0%, var(--paper) 45%, #EDE4D0 100%);
+  margin: 24px auto;
+  box-shadow: 0 8px 36px rgba(40,35,20,.22);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.page::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 5px; height: 100%;
+  background: linear-gradient(to bottom, var(--gold), var(--gold-soft), transparent 85%);
+  opacity: .55;
+  pointer-events: none;
+}
+.page.cover-page::before,
+.page.back-page::before { display: none; }
+
+.page-body {
+  padding: 0 20mm 22mm;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+@media print {
+  body { background: #fff; }
+  .page { margin: 0; box-shadow: none; page-break-after: always; }
+  .no-print { display: none; }
+}
+
+/* ── ABERTURA DE CAPÍTULO (idêntica em todas as páginas) ── */
+.chapter {
+  background: var(--olive);
+  padding: 14mm 20mm 12mm;
+  margin-bottom: 11mm;
+  position: relative;
+}
+.chapter::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -6px;
+  height: 6px;
+  background: linear-gradient(to right, var(--gold) 0 28%, transparent 28%);
+}
+.chapter .kicker {
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: .35em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  margin-bottom: 8px;
+}
+.chapter h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 34pt;
+  font-weight: 600;
+  color: #FDFAF3;
+  line-height: 1.1;
+}
+.chapter .sub {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 15pt;
+  font-weight: 400;
+  color: rgba(253,250,243,.72);
+  margin-top: 8px;
+}
+.chapter-num {
+  position: absolute;
+  right: 20mm; bottom: 8mm;
+  font-family: 'Playfair Display', serif;
+  font-size: 56pt;
+  font-weight: 700;
+  color: rgba(221,190,122,.32);
+  line-height: 1;
+}
+
+/* ── TIPOGRAFIA DE CORPO ── */
+p { margin-bottom: 14px; text-align: justify; }
+.lead {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 15pt;
+  color: var(--olive-mid);
+  text-align: left;
+  line-height: 1.65;
+}
+strong { color: var(--olive); font-weight: 700; }
+
+.label {
+  font-size: 9pt;
+  font-weight: 700;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+h4.item-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 16pt;
+  font-weight: 600;
+  color: var(--olive);
+  margin-bottom: 6px;
+}
+
+.small { font-size: 11.5pt; color: var(--ink-soft); line-height: 1.7; }
+
+/* ── BOX DE DESTAQUE (estilo único em todo o e-book) ── */
+.box {
+  background: linear-gradient(135deg, var(--champagne) 0%, #FAF3E4 100%);
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--gold);
+  padding: 22px 26px;
+  margin: 20px 0;
+  border-radius: 0 8px 8px 0;
+  box-shadow: 0 4px 18px rgba(53,64,31,.06);
+}
+.box p:last-child { margin-bottom: 0; }
+.box .box-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 15pt;
+  font-weight: 600;
+  color: var(--olive);
+  margin-bottom: 8px;
+}
+
+.box-warn {
+  background: linear-gradient(135deg, #F5EBE0 0%, var(--champagne) 100%);
+  border: 1px solid rgba(193,154,63,.45);
+  border-left: 6px solid var(--olive);
+  padding: 22px 26px;
+  margin: 20px 0;
+  border-radius: 0 8px 8px 0;
+  box-shadow: 0 4px 18px rgba(53,64,31,.08);
+}
+.box-warn .box-title { color: var(--olive); }
+
+/* ── BOX ESCURO (para citações da Lidy) ── */
+.box-dark {
+  background: linear-gradient(135deg, var(--olive) 0%, #445028 100%);
+  padding: 26px 30px;
+  margin: 22px 0;
+  border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(53,64,31,.18);
+  position: relative;
+}
+.box-dark::before {
+  content: '“';
+  position: absolute;
+  top: 8px; left: 14px;
+  font-family: 'Playfair Display', serif;
+  font-size: 48pt;
+  color: rgba(221,190,122,.2);
+  line-height: 1;
+}
+.box-dark .quote {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 14.5pt;
+  line-height: 1.7;
+  color: #FDFAF3;
+  text-align: left;
+  margin: 0;
+  padding-left: 8px;
+}
+.box-dark .who {
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  margin-bottom: 8px;
+}
+
+/* ── LISTA COM MARCADOR DOURADO ── */
+.gold-list { list-style: none; }
+.gold-list li {
+  padding: 16px 18px 16px 36px;
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255,255,255,.35);
+  margin-bottom: 8px;
+  border-radius: 6px;
+}
+.gold-list li:last-child { border-bottom: none; }
+.gold-list li::before {
+  content: '';
+  position: absolute;
+  left: 4px; top: 22px;
+  width: 9px; height: 9px;
+  background: var(--gold);
+  border-radius: 50%;
+}
+
+/* ── NÚMERO DE PASSO (círculo dourado, único estilo) ── */
+.step { display: flex; gap: 18px; margin-bottom: 18px; align-items: flex-start; }
+.step-n {
+  flex-shrink: 0;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #fff;
+  font-family: 'Playfair Display', serif;
+  font-size: 15pt;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.step p { margin-bottom: 0; }
+
+/* ── TABELA ── */
+.ftable { width: 100%; border-collapse: collapse; margin: 14px 0; }
+.ftable thead th {
+  background: var(--olive);
+  color: #FDFAF3;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 12px 14px;
+}
+.ftable tbody td {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 11.5pt;
+  vertical-align: top;
+}
+.ftable tbody tr:nth-child(even) { background: rgba(247,240,225,.55); }
+.ftable td.a { font-weight: 700; color: var(--olive); }
+.ftable td.d {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  color: var(--gold);
+  white-space: nowrap;
+  font-size: 11pt;
+}
+
+/* ── CARD BRANCO (par de cards, único estilo) ── */
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+.card {
+  background: linear-gradient(160deg, #FFFCF6 0%, var(--champagne) 100%);
+  border: 1px solid var(--line);
+  border-top: 6px solid var(--gold);
+  border-radius: 8px;
+  padding: 26px 28px;
+  box-shadow: 0 6px 22px rgba(40,35,20,.09);
+}
+.card.olive-top { border-top-color: var(--olive); }
+.card .card-label {
+  font-size: 9pt; font-weight: 700;
+  letter-spacing: .32em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 10px;
+}
+.card h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 17pt; font-weight: 600;
+  color: var(--olive); margin-bottom: 10px;
+}
+.card p { text-align: left; margin-bottom: 8px; }
+.card p:last-child { margin-bottom: 0; }
+
+/* ── TIMELINE ── */
+.tl { border-left: 3px solid var(--gold); margin-left: 8px; padding-left: 26px; }
+.tl-item { position: relative; padding-bottom: 20px; }
+.tl-item:last-child { padding-bottom: 0; }
+.tl-item::before {
+  content: '';
+  position: absolute;
+  left: -35px; top: 6px;
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 4px solid var(--gold);
+}
+.tl-item .tl-month {
+  font-family: 'Playfair Display', serif;
+  font-size: 17pt; font-weight: 700;
+  color: var(--olive);
+  margin-bottom: 6px;
+}
+.tl-item p { text-align: left; margin-bottom: 0; }
+
+/* ── RODAPÉ DE PÁGINA ── */
+.pfoot {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.pfoot .brand {
+  font-size: 7.5pt;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.pfoot .num {
+  font-family: 'Playfair Display', serif;
+  font-size: 11pt;
+  font-style: italic;
+  color: var(--gold);
+}
+
+/* ── ASSINATURA ── */
+.signature { font-family: 'Dancing Script', cursive; }
+
+/* ── FAQ ── */
+.faq { border-bottom: 1px solid var(--line); padding: 14px 0; }
+.faq:last-child { border-bottom: none; }
+.faq h5 {
+  font-family: 'Playfair Display', serif;
+  font-size: 14pt; font-weight: 600;
+  color: var(--olive);
+  margin-bottom: 6px;
+  padding-left: 28px;
+  position: relative;
+}
+.faq h5::before {
+  content: '?';
+  position: absolute; left: 0; top: 0;
+  font-family: 'Playfair Display', serif;
+  color: var(--gold); font-weight: 700;
+}
+.faq p { margin-bottom: 0; padding-left: 28px; font-size: 11.5pt; }
+</style>
+</head>
+<body>
+
+<!-- Barra de instruções -->
+<div class="no-print" style="position:sticky; top:0; z-index:50; background:var(--olive); color:#FDFAF3; text-align:center; padding:10px 16px; font-size:13px; letter-spacing:.04em;">
+  Para salvar como PDF: <strong style="color:var(--gold-soft);">Ctrl+P</strong> → Salvar como PDF → A4 → margens: <strong style="color:var(--gold-soft);">Nenhuma</strong> → ativar <strong style="color:var(--gold-soft);">Gráficos de plano de fundo</strong>
+</div>
+
+
+<!-- ═══════════════ CAPA ═══════════════ -->
+<div class="page cover-page" style="background:var(--olive);">
+  <!-- molduras -->
+  <div style="position:absolute; inset:9mm; border:1px solid rgba(221,190,122,.45); pointer-events:none;"></div>
+  <div style="position:absolute; inset:11mm; border:1px solid rgba(221,190,122,.18); pointer-events:none;"></div>
+
+  <!-- faixa superior dourada -->
+  <div style="position:absolute; top:0; left:0; right:0; height:7mm; background:linear-gradient(to right, var(--gold), var(--gold-soft), var(--gold));"></div>
+
+  <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:30mm 24mm; position:relative;">
+
+    <div style="font-size:9pt; font-weight:700; letter-spacing:.5em; text-transform:uppercase; color:var(--gold-soft); margin-bottom:18mm;">Guia Digital de Saúde Capilar</div>
+
+    <!-- ornamento -->
+    <div style="display:flex; align-items:center; gap:14px; margin-bottom:12mm;">
+      <div style="width:60px; height:1px; background:var(--gold-soft);"></div>
+      <div style="width:8px; height:8px; background:var(--gold); transform:rotate(45deg);"></div>
+      <div style="width:60px; height:1px; background:var(--gold-soft);"></div>
+    </div>
+
+    <h1 style="font-family:'Playfair Display',serif; font-weight:700; font-size:54pt; line-height:1.05; color:#FDFAF3; margin-bottom:2mm;">CABELO<br><span style="color:var(--gold-soft);">DE VOLTA</span></h1>
+
+    <p style="font-family:'Playfair Display',serif; font-style:italic; font-size:22pt; color:var(--gold-soft); margin-bottom:10mm;">em 90 dias</p>
+
+    <p style="font-family:'Playfair Display',serif; font-style:italic; font-size:15pt; color:rgba(253,250,243,.78); max-width:110mm; line-height:1.55; text-align:center; margin-bottom:22mm;">O método de duas fórmulas que parou a minha queda — e pode parar a sua.</p>
+
+    <div style="display:inline-block; border:1px solid rgba(221,190,122,.5); padding:12px 34px;">
+      <div style="font-size:7.5pt; letter-spacing:.4em; text-transform:uppercase; color:rgba(253,250,243,.5); margin-bottom:3px;">Escrito por</div>
+      <div style="font-family:'Playfair Display',serif; font-style:italic; font-size:16pt; color:var(--gold-soft);">Lidy Capilar</div>
+    </div>
+
+  </div>
+
+  <!-- faixa inferior -->
+  <div style="position:absolute; bottom:0; left:0; right:0; height:7mm; background:linear-gradient(to right, var(--gold), var(--gold-soft), var(--gold));"></div>
+</div>
+
+
+<!-- ═══════════════ PÁG 1 — TERMO ═══════════════ -->
+<div class="page">
+  <div class="chapter">
+    <div class="kicker">Antes de começar</div>
+    <h2>Termo de Orientação</h2>
+    <div class="sub">Leia com atenção antes de seguir.</div>
+    <div class="chapter-num">§</div>
+  </div>
+
+  <div class="page-body">
+    <div style="max-width:150mm; margin:6mm auto 0;">
+      <p>Este guia foi criado com base em estudos pessoais, cursos especializados, formação em Estética e na experiência real da autora ao longo de mais de <strong>15 anos</strong> lidando com queda capilar severa.</p>
+
+      <p>As informações aqui contidas têm caráter <strong>exclusivamente informativo e educacional</strong>. Elas não substituem, em hipótese alguma, uma consulta médica, diagnóstico ou tratamento especializado.</p>
+
+      <p>Antes de iniciar qualquer suplementação ou protocolo descrito neste guia, consulte seu médico dermatologista, tricologista ou o farmacêutico responsável da farmácia de manipulação de sua confiança. Eles avaliarão sua situação individual, seus exames de saúde e possíveis contraindicações.</p>
+
+      <p>A autora não é médica nem farmacêutica. Compartilha aqui sua jornada pessoal de superação e o conhecimento acumulado ao longo de anos de estudo e vivência.</p>
+
+      <div class="box" style="margin-top:12mm;">
+        <div class="box-title">Atenção especial</div>
+        <p>Gestantes, lactantes e pessoas com condições médicas preexistentes devem <strong>obrigatoriamente</strong> consultar um profissional de saúde antes de utilizar qualquer fórmula descrita neste guia.</p>
+      </div>
+    </div>
+
+    <div class="pfoot"><span class="brand">Cabelo de Volta · Lidy Capilar</span><span class="num">01</span></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════ PÁG 2 — CARTA (PARTE 1) ═══════════════ -->
+<div class="page">
+  <div class="chapter">
+    <div class="kicker">Capítulo Um</div>
+    <h2>Uma carta para você</h2>
+    <div class="sub">que já chorou no chuveiro.</div>
+    <div class="chapter-num">01</div>
+  </div>
+
+  <div class="page-body">
+    <p class="lead" style="margin-bottom:18px;">"Eu tinha medo de lavar o cabelo. Medo de passar condicionador. Medo de usar o pente."</p>
+
+    <p><span style="font-family:'Playfair Display',serif; font-size:44pt; font-weight:700; color:var(--gold); float:left; line-height:.78; margin:6px 10px 0 0;">D</span>eixa eu te contar uma coisa que poucas pessoas sabem sobre mim. Eu sabia o que ia acontecer toda vez que entrava no banho: uma porção de cabelo ficaria nas minhas mãos, no ralo, no chão do banheiro. E cada fio que caía levava junto um pedaço da minha autoestima.</p>
+
+    <p>Meu nome é Lidy. Desde pequenininha, minha paixão sempre foi o cabelo. Cortava o cabelo das amiguinhas, das bonecas, da minha mãe, das tias. Cresci, casei, tive filhos — e foi aí que comecei a viver o meu pior pesadelo.</p>
+
+    <p>A primeira queda veio na gestação do meu filho, que nasceu prematuro. A segunda, depois da segunda gravidez — muito mais forte. A terceira, depois de um problema pessoal muito sério, um estresse de um nível que eu nunca tinha vivido. Meu cabelo caía em tufos. Os buracos apareciam. <strong>Eu achei que ia ficar careca de verdade.</strong></p>
+
+    <p>Fui a dermatologistas. Fui a tricologistas. Fiz baterias de exames. Gastei em shampoos caros, soluções que escorriam pelo rosto e deixavam o cabelo oleoso, parecendo sujo. Tentei sérum, cápsulas prontas, xampus de prateleira. Gastei muito — e nada resolvia de verdade. Se eu soubesse antes que, gastando tão pouco, teria resolvido há muito tempo…</p>
+
+    <p>Então veio a cirurgia — uma lipo. Mais queda. Depois o COVID, há uns seis anos — e mais queda ainda. Foi aí que eu falei: <strong>chega. Vou estudar até descobrir.</strong> Me matriculei na faculdade de Estética e fiz vários cursos especializados. E foi estudando que encontrei o caminho.</p>
+
+    <p>Nessa época, quando as gomas de creatina estouraram no mercado, tive uma ideia: e se eu criasse gomas capilares para vender? Fui até uma farmácia de manipulação em outra cidade, pesquisei a fundo, montei tudo. Cheia de esperança, levei o projeto a uma empresa de marketing. E levei o maior balde de água fria da minha vida:</p>
+
+    <div class="box-dark">
+      <div class="who">O que me disseram</div>
+      <p class="quote">"Se fosse uma boa ideia, alguém já teria feito. Quanto você tem para investir?"</p>
+    </div>
+
+    <p>Saí de lá arrasada, frustrada de verdade. Mas não parei. Orando a Deus, veio a ideia certa: <strong>não vender o produto — ensinar as pessoas a fazer por conta própria</strong>, na farmácia que elas escolherem, pelo preço justo.</p>
+
+    <div class="pfoot"><span class="brand">Cabelo de Volta · Lidy Capilar</span><span class="num">02</span></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════ PÁG 3 — CARTA (PARTE 2) ═══════════════ -->
+<div class="page">
+  <div class="chapter">
+    <div class="kicker">Capítulo Um · Continuação</div>
+    <h2>A pior queda de todas</h2>
+    <div class="sub">Mounjaro, 12 quilos a menos — e o susto no espelho.</div>
+    <div class="chapter-num">01</div>
+  </div>
+
+  <div class="page-body">
+    <div class="box" style="margin-top:0;">
+      <div class="box-title">Em alta agora — e ninguém te avisa</div>
+      <p>Há cerca de um ano, comecei a usar o <strong>Mounjaro</strong> para emagrecer. Perdi 12 quilos. E com isso veio a queda mais severa de todas as que já tive na vida. Achei que ia ficar careca de vez.</p>
+    </div>
+
+    <p>O que aprendi com isso — e que quero que você saiba — é que quando se usa Mounjaro, Ozempic ou se passa por qualquer emagrecimento rápido, <strong>o ideal é começar as fórmulas desde o início do processo</strong>, sem esperar a queda aparecer. No meu caso, no segundo mês a queda já chegou com força. Foi quando recorri às minhas fórmulas com ainda mais intensidade — e elas fizeram toda a diferença.</p>
+
+    <p>Hoje, muitas mulheres estão passando exatamente por isso: emagrecem, ficam felizes com o resultado na balança — e levam um susto com o que encontram no ralo do banheiro. Se você está nesse momento agora, saiba: <strong>tem solução. E está neste guia.</strong></p>
+
+    <p>Além de mim, passei essas fórmulas para o meu filho (que toma hormônios da academia e é muito ansioso), para o meu marido (que fez implante capilar e viu os outros cabelos começarem a cair), para familiares e para pessoas que conheci na academia. A sogra da minha sobrinha, lá no Maranhão, me ligou só para dizer que funcionou.</p>
+
+    <p>Nesses anos todos, sempre pensei: <em>eu ainda tive condições de pagar dermatologista, tricologista, exames caros. Mas e quem não pode?</em> Sempre tive essa vontade de ajudar. Esse foi um sonho que Deus me deu — eu só não sabia como realizá-lo. Tentei de um jeito, levei uma porta na cara. Tentei de outro, levei um balde de água fria. Mas Deus tinha um plano maior.</p>
+
+    <p>E foi no formato deste guia que ele se concretizou. <strong>Aqui não é só a venda de um e-book. É o cumprimento de uma missão.</strong></p>
+
+    <p>Não sou médica. Não sou farmacêutica. Sou uma mulher que sofreu, não desistiu, estudou e encontrou o caminho. Você não vai encontrar um pote caro pra comprar aqui. Vai encontrar as receitas exatas para levar na farmácia de manipulação da sua cidade — e fazer pelo preço justo. Vamos lá.</p>
+
+    <div style="text-align:center; margin-top:10mm;">
+      <p style="text-align:center; margin-bottom:2px; color:var(--ink-soft);">Com carinho,</p>
+      <div class="signature" style="font-size:34pt; color:var(--olive);">Lidy Capilar</div>
+      <div style="font-size:8pt; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); margin-top:4px;">Formada em Estética · 15 anos de vivência capilar</div>
+    </div>
+
+    <div class="pfoot"><span class="brand">Cabelo de Volta · Lidy Capilar</span><span class="num">03</span></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════ PÁG 4 — EXAMES ═══════════════ -->
+<div class="page">
+  <div class="chapter">
+    <div class="kicker">Capítulo Dois</div>
+    <h2>Antes de tudo: seus exames</h2>
+    <div class="sub">Seu cabelo é o termômetro do seu corpo.</div>
+    <div class="chapter-num">02</div>
+  </div>
+
+  <div class="page-body">
+    <p>Antes de qualquer fórmula, preciso te falar uma verdade que ninguém conta: se o seu organismo estiver sem o combustível certo por dentro, <strong>nenhuma fórmula no mundo vai fazer milagre</strong>. O cabelo é um dos últimos órgãos a receber nutrição — quando algo falta no corpo, ele é o primeiro a sentir.</p>
+
+    <p style="margin-bottom:6px;"><strong>Peça ao seu médico uma bateria de exames. Se algum destes estiver fora do padrão, trate primeiro:</strong></p>
+
+    <ul class="gold-list">
+      <li>
+        <h4 class="item-title">Ferro e Ferritina</h4>
+        <span class="small">A ferritina baixa é uma das causas mais comuns de queda que ninguém investiga. Se o ferro estiver baixo, o cabelo cai — e nenhuma vitamina resolve enquanto isso não for tratado.</span>
+      </li>
+      <li>
+        <h4 class="item-title">Vitamina D</h4>
+        <span class="small">Essencial para a fase de crescimento do fio. A maioria das pessoas no Brasil tem deficiência sem saber.</span>
+      </li>
+      <li>
+        <h4 class="item-title">Vitaminas do Complexo B — especialmente B12</h4>
+        <span class="small">Fundamentais para a energia da raiz. B12 baixa significa fio fraco, que cresce devagar e quebra fácil.</span>
+      </li>
+      <li>
+        <h4 class="item-title">Zinco e Cobre</h4>
+        <span class="small">Minerais diretamente ligados à saúde do folículo capilar e à regulação da oleosidade.</span>
+      </li>
+      <li>
+        <h4 class="item-title">TSH — Tireoide</h4>
+        <span class="small">Hipo e hipertireoidismo causam queda intensa. Vale checar mesmo sem sintomas aparentes.</span>
+      </li>
+    </ul>
+
+    <div class="box">
+      <p><strong>Exames em ordem e a queda continua?</strong> Se ela persiste por emagrecimento, estresse, pós-parto, pós-cirurgia ou uso de hormônios, é aí que as minhas duas fórmulas entram como o tratamento de choque perfeito.</p>
+    </div>
+
+    <div class="pfoot"><span class="brand">Cabelo de Volta · Lidy Capilar</span><span class="num">04</span></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════ PÁG 5 — POR QUE O CABELO CAI ═══════════════ -->
+<div class="page">
+  <div class="chapter">
+    <div class="kicker">Capítulo Três</div>
+    <h2>Por que o cabelo cai?</h2>
+    <div class="sub">Entendendo o inimigo para vencê-lo.</div>
+    <div class="chapter-num">03</div>
+  </div>
+
+  <div class="page-body">
+    <div class="box-dark" style="margin-top:0;">
+      <div class="who">Nas palavras da Lidy</div>
+      <p class="quote">"Sempre quando algo não está bem no organismo, a primeira coisa que sente é o cabelo. Sempre. Se o seu cabelo está caindo com intensidade, é o seu corpo te dando um aviso: tem algo errado."</p>
+    </div>
+
+    <p><strong>A queda capilar não é um problema de shampoo. É um problema interno.</strong> Nosso cabelo tem um ciclo natural — crescimento, transição e queda. O problema acontece quando algum fator empurra mais fios do que o normal para a fase de queda ao mesmo tempo. É aí que aparece aquela quantidade assustadora no ralo.</p>
+
+    <p style="margin-bottom:6px;"><strong>Os gatilhos mais comuns — que eu conheço na pele:</strong></p>
+
+    <ul class="gold-list">
+      <li>
+        <h4 class="item-title">Emagrecimento rápido — Mounjaro, Ozempic, bariátrica</h4>
+        <span class="small">O corpo entra em "modo de sobrevivência" e corta o investimento no cabelo. A queda aparece 2 a 3 meses após o início — quando você já está feliz com a balança.</span>
+      </li>
+      <li>
+        <h4 class="item-title">Estresse severo</h4>
+        <span class="small">Físico ou emocional: cirurgias, perdas, conflitos intensos, ansiedade crônica. O cortisol elevado interfere diretamente no ciclo capilar.</span>
+      </li>
+      <li>
+        <h4 class="item-title">Pós-parto e pós-amamentação</h4>
+        <span class="small">A queda hormonal após o parto é brutal. Muitas mulheres se assustam com a quantidade que cai nos primeiros meses.</span>
+      </li>
+      <li>
+        <h4 class="item-title">Hormônios de academia</h4>
+        <span class="small">Anabolizantes e hormônios sintéticos aceleram a queda, principalmente em quem tem predisposição genética. Vale para homens e mulheres.</span>
+      </li>
+      <li>
+        <h4 class="item-title">Pós-COVID e viroses graves</h4>
+        <span class="small">O organismo gasta muita energia para se recuperar — e o cabelo sente nos meses seguintes.</span>
+      </li>
+    </ul>
+
+    <div class="box">
+      <p><strong>A boa notícia:</strong> todos esses gatilhos são tratáveis. As duas fórmulas a seguir foram desenvolvidas exatamente para esses casos.</p>
+    </div>
+
+    <div class="pfoot"><span class="brand">Cabelo de Volta · Lidy Capilar</span><span class="num">05</span></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════ PÁG 6 — DUAS FRENTES ═══════════════ -->
+<div class="page">
+  <div class="chapter">
+    <div class="kicker">Capítulo Quatro</div>
+    <h2>A abordagem de duas frentes</h2>
+    <div class="sub">Por que uma fórmula só não é suficiente.</div>
+    <div class="chapter-num">04</div>
+  </div>
+
+  <div class="page-body">
+    <p>Depois de anos tentando resolver a queda com uma coisa de cada vez, aprendi que o segredo está na <strong>combinação</strong>. A queda capilar tem duas frentes que precisam ser atacadas ao mesmo tempo:</p>
+
+    <div class="cards" style="margin-top:10mm;">
+      <div class="card olive-top">
+        <div class="card-label">Frente 01 · À noite</div>
+        <h4>O Estímulo</h4>
+        <p>O folículo capilar precisa de um sinal para sair da fase de queda e voltar a crescer. Sem esse estímulo, ele fica "dormindo" — e o cabelo não volta.</p>
+        <p class="small" style="text-align:left;">Resolvido pela <strong>Fórmula 1</strong>, de uso noturno e contínuo.</p>
+      </div>
+      <div class="card">
+        <div class="card-label">Frente 02 · De manhã</div>
+        <h4>A Nutrição</h4>
+        <p>De nada adianta o folículo acordar sem matéria-prima. O fio é feito de queratina — que depende de aminoácidos, minerais e vitaminas específicas.</p>
+        <p class="small" style="text-align:left;">Resolvido pela <strong>Fórmula 2</strong>, o polivitamínico da manhã.</p>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:12mm; padding:0 14mm;">
+      <div style="display:flex; align-items:center; gap:14px; justify-content:center; margin-bottom:8mm;">
+        <div style="width:50px; height:1px; background:var(--gold);"></div>
+        <div style="width:7px; height:7px; background:var(--gold); transform:rotate(45deg);"></div>
+        <div style="width:50px; height:1px; background:var(--gold);"></div>
+      </div>
+      <p class="lead" style="text-align:center;">"É por isso que criei duas fórmulas complementares. Cada uma ataca uma frente. Juntas, criam o ambiente perfeito para o cabelo crescer, engrossar e parar de cair."</p>
+    </div>
+
+    <div class="pfoot"><span class="brand">Cabelo de Volta · Lidy Capilar</span><span class="num">06</span></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════ PÁG 7 — FÓRMULA 1 ═══════════════ -->
+<div class="page">
+  <div class="chapter">
+    <div class="kicker">Fórmula 01 · Uso noturno</div>
+    <h2>O Estímulo da Raiz</h2>
+    <div class="sub">Minoxidil oral — o divisor de águas.</div>
+    <div class="chapter-num">F1</div>
+  </div>
+
+  <div class="page-body">
+    <p>Esta é a fórmula que eu chamo de <strong>"o divisor de águas"</strong> — e o nome do ativo é <strong>Minoxidil oral</strong>. Por anos, usei a versão tópica, aquelas soluções aplicadas direto na raiz. O problema: escorria para o rosto, deixava o cabelo oleoso, parecia sujo. Muita gente desiste por isso. Quando descobri a versão em cápsula — de ação sistêmica, limpa, e que funcionava ainda melhor — mudou tudo.</p>
+
+    <div class="cards">
+      <div class="card olive-top">
+        <div class="card-label">Como age</div>
+        <p>O Minoxidil é um <strong>vasodilatador</strong>: aumenta o fluxo sanguíneo no couro cabeludo, "acordando" os folículos em repouso e estimulando o crescimento de fios novos.</p>
+      </div>
+      <div class="card olive-top">
+        <div class="card-label">Como eu uso</div>
+        <p>1 cápsula por dia, <strong>à noite, antes de dormir</strong>. Deixo na cabeceira para nunca esquecer. Uso contínuo — a consistência é o que traz resultado.</p>
+      </div>
+      <div class="card olive-top">
+        <div class="card-label">Dosagem comum</div>
+        <p><strong>1 mg a 2,5 mg por dia.</strong> A dosagem ideal é individual e deve ser definida pelo seu dermatologista.</p>
+      </div>
+      <div class="card olive-top">
+        <div class="card-label">Custo estimado</div>
+        <p>Cerca de <strong>R$ 40 a 50 para 3 meses</strong> de tratamento, manipulado em farmácia de manipulação.</p>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-title">O que esperar</div>
+      <p>Nos primeiros 30 dias, nada visível — e isso é normal. A partir do segundo mês, os primeiros fios novos aparecem. No terceiro mês, a diferença é visível para você e para quem convive com você.</p>
+    </div>
+
+    <div class="box-warn">
+      <div class="box-title">Atenção — orientação médica obrigatória</div>
+      <p>O Minoxidil oral é um medicamento que exige prescrição e acompanhamento. <strong>Leve este guia ao seu dermatologista</strong> e pergunte sobre ele — é amplamente prescrito pelos especialistas em tricologia. Gestantes e lactantes não devem utilizar.</p>
+    </div>
+
+    <div class="pfoot"><span class="brand">Cabelo de Volta · Lidy Capilar</span><span class="num">07</span></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════ PÁG 8 — FÓRMULA 2 ═══════════════ -->
+<div class="page">
+  <div class="chapter">
+    <div class="kicker">Fórmula 02 · Uso diurno</div>
+    <h2>O Complexo de Ouro</h2>
+    <div class="sub">O polivitamínico que levei anos para formular.</div>
+    <div class="chapter-num">F2</div>
+  </div>
+
+  <div class="page-body">
+    <p>Comecei com duas vitaminas. Fui adicionando, testando, ajustando — até chegar nesta combinação. Cada ativo foi escolhido por uma razão específica. <strong>Não é achismo, é estudo.</strong> Esta é a receita completa para apresentar na farmácia de manipulação:</p>
+
+    <table class="ftable">
+      <thead>
+        <tr><th style="width:34%;">Ativo</th><th style="width:18%;">Dosagem</th><th>Função</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="a">Exsynutriment®<br><span class="small" style="font-weight:400;">Silício Orgânico</span></td><td class="d">100 mg</td><td>Firmeza do fio, elasticidade e estímulo de colágeno</td></tr>
+        <tr><td class="a">L-Cistina</td><td class="d">250 mg</td><td>Aminoácido principal da queratina</td></tr>
+        <tr><td class="a">L-Metionina</td><td class="d">250 mg</td><td>Força e estrutura da haste capilar</td></tr>
+        <tr><td class="a">Biotina <span class="small" style="font-weight:400;">(B7)</span></td><td class="d">5 mg</td><td>Estímulo ao crescimento capilar</td></tr>
+        <tr><td class="a">Zinco Quelato</td><td class="d">20 mg</td><td>Ação antiqueda e regulação da oleosidade</td></tr>
+        <tr><td class="a">Vitamina C</td><td class="d">300 mg</td><td>Antioxidante e precursor de colágeno</td></tr>
+        <tr><td class="a">Selênio</td><td class="d">100 mcg</td><td>Proteção do folículo contra estresse oxidativo</td></tr>
+        <tr><td class="a">Vitamina E</td><td class="d">100 UI</td><td>Microcirculação no couro cabeludo</td></tr>
+        <tr><td class="a" style="color:var(--gold);">QSP</td><td class="d">1 cápsula</td><td>—</td></tr>
+      </tbody>
+    </table>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-label">Como usar</div>
+        <p>1 cápsula por dia, <strong>com o café da manhã</strong>. Tratamento de choque de <strong>4 a 6 meses</strong> — resultados visíveis a partir do 2º mês.</p>
+      </div>
+      <div class="card">
+        <div class="card-label">Bônus inesperado</div>
+        <p>Além do cabelo, a pele melhora muito: o Silício Orgânico e a Vitamina C fazem um trabalho lindo na elasticidade e no viço.</p>
+      </div>
+    </div>
+
+    <div class="box">
+      <p><strong>Importante:</strong> apresente esta tabela ao farmacêutico ou dermatologista antes de manipular. Eles avaliarão as dosagens de acordo com o seu organismo e seus exames.</p>
+    </div>
+
+    <div class="pfoot"><span class="brand">Cabelo de Volta · Lidy Capilar</span><span class="num">08</span></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════ PÁG 9 — FARMÁCIA + PROTOCOLO ═══════════════ -->
+<div class="page">
+  <div class="chapter">
+    <div class="kicker">Capítulo Cinco</div>
+    <h2>Da receita à farmácia</h2>
+    <div class="sub">O passo a passo prático, sem mistério.</div>
+    <div class="chapter-num">05</div>
+  </div>
+
+  <div class="page-body">
+    <p>Nunca foi a uma farmácia de manipulação? Não tem nada de difícil — e você não paga pelo marketing das marcas prontas. Veja como funciona:</p>
+
+    <div style="margin:8mm 0;">
+      <div class="step">
+        <div class="step-n">1</div>
+        <div>
+          <h4 class="item-title">Encontre uma farmácia de manipulação</h4>
+          <p class="small">Busque no Google por "farmácia de manipulação + sua cidade". São especializadas em preparar fórmulas personalizadas.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">2</div>
+        <div>
+          <h4 class="item-title">Leve as informações deste guia</h4>
+          <p class="small">Para a Fórmula 2, basta mostrar a tabela. Para a Fórmula 1 (Minoxidil), leve a receita do seu dermatologista.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">3</div>
+        <div>
+          <h4 class="item-title">Peça orçamento em mais de uma farmácia</h4>
+          <p class="small">Os preços variam bastante entre estabelecimentos. Cote em duas ou três — dá para fazer por WhatsApp.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">4</div>
+        <div>
+          <h4 class="item-title">Tire suas dúvidas com o farmacêutico</h4>
+          <p class="small">Ele é um profissional de saúde: pergunte sobre conservação, horários e interações com medicamentos que você já usa.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="border-top:1px solid var(--line); padding-top:8mm; margin-top:2mm;">
+      <div class="label">O protocolo diário</div>
+      <div class="cards" style="margin-top:4mm;">
+        <div class="card">
+          <div class="card-label">☀ De manhã</div>
+          <h4>Fórmula 2</h4>
+          <p>O Complexo de Ouro, junto com o café da manhã. Nutrição completa para o fio nascer forte.</p>
+        </div>
+        <div class="card olive-top">
+          <div class="card-label">☾ À noite</div>
+          <h4>Fórmula 1</h4>
+          <p>O Minoxidil oral, antes de dormir. Deixe na cabeceira — assim você nunca esquece.</p>
+        </div>
+      </div>
+      <p class="lead" style="text-align:center; margin-top:6mm;">"A consistência é o que dita o resultado. Não pule dias."</p>
+    </div>
+
+    <div class="pfoot"><span class="brand">Cabelo de Volta · Lidy Capilar</span><span class="num">09</span></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════ PÁG 10 — LINHA DO TEMPO ═══════════════ -->
+<div class="page">
+  <div class="chapter">
+    <div class="kicker">Capítulo Seis</div>
+    <h2>O que esperar mês a mês</h2>
+    <div class="sub">Uma linha do tempo honesta — sem promessa milagrosa.</div>
+    <div class="chapter-num">06</div>
+  </div>
+
+  <div class="page-body">
+    <p>Vou ser direta com você, porque a honestidade é o que faz você continuar quando bater a dúvida:</p>
+
+    <div class="tl" style="margin-top:8mm;">
+      <div class="tl-item">
+        <div class="tl-month">Mês 1 — Preparação silenciosa</div>
+        <p class="small">A queda pode continuar — e isso não significa que não está funcionando. O organismo está sendo preparado por dentro. Os fios já programados para cair, vão cair. <strong>Não entre em pânico.</strong></p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-month">Mês 2 — Os primeiros sinais</div>
+        <p class="small">A queda diminui visivelmente. Menos cabelo no ralo, menos no pente. Os primeiros fios novos — aqueles fininhos na raiz — começam a apontar.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-month">Mês 3 — A diferença visível</div>
+        <p class="small">Quem convive com você começa a perceber. O volume volta aos poucos, de forma consistente.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-month">Meses 4 a 6 — Crescimento pleno</div>
+        <p class="small">O cabelo está em plena fase de crescimento. Os fios novos engrossam. A autoestima vai junto.</p>
+      </div>
+    </div>
+
+    <div class="box-dark" style="margin-top:10mm;">
+      <div class="who">Lembrete importante</div>
+      <p class="quote">"Cada organismo é diferente. Algumas pessoas veem resultados antes, outras precisam de mais tempo. O que não muda: a consistência é inegociável."</p>
+    </div>
+
+    <div class="pfoot"><span class="brand">Cabelo de Volta · Lidy Capilar</span><span class="num">10</span></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════ PÁG 11 — FAQ ═══════════════ -->
+<div class="page">
+  <div class="chapter">
+    <div class="kicker">Capítulo Sete</div>
+    <h2>Perguntas frequentes</h2>
+    <div class="sub">As dúvidas que todo mundo tem.</div>
+    <div class="chapter-num">07</div>
+  </div>
+
+  <div class="page-body">
+    <div class="faq">
+      <h5>Posso tomar as duas fórmulas ao mesmo tempo?</h5>
+      <p class="small">Sim — esse é o protocolo correto. Uma estimula o folículo, a outra nutre o fio. São vias de ação independentes e complementares.</p>
+    </div>
+    <div class="faq">
+      <h5>Funciona para homens também?</h5>
+      <p class="small">Sim. Meu filho usa as duas fórmulas — ele é ansioso e toma hormônios de academia. Meu marido usou após o implante capilar, quando os outros fios começaram a cair.</p>
+    </div>
+    <div class="faq">
+      <h5>Estou tomando Mounjaro ou Ozempic. Quando devo começar?</h5>
+      <p class="small">Idealmente, já no início do emagrecimento — não espere a queda aparecer. Ela costuma chegar no 2º ou 3º mês. Começando antes, você ameniza muito (ou até evita) o episódio. Converse com seu dermatologista.</p>
+    </div>
+    <div class="faq">
+      <h5>Quanto tempo preciso tomar?</h5>
+      <p class="small">A Fórmula 1 é de uso contínuo. A Fórmula 2 é indicada por 4 a 6 meses — você sente quando o cabelo estabilizou e pode fazer pausas.</p>
+    </div>
+    <div class="faq">
+      <h5>E se eu parar e a queda voltar?</h5>
+      <p class="small">Se o gatilho original voltar (um novo estresse, por exemplo), a queda pode retornar. É só retomar o protocolo. Eu mesma já fiz isso várias vezes.</p>
+    </div>
+    <div class="faq">
+      <h5>Posso usar grávida ou amamentando?</h5>
+      <p class="small">Não, sem orientação médica. Nesse período, qualquer suplementação precisa ser avaliada pelo obstetra.</p>
+    </div>
+    <div class="faq">
+      <h5>Vou comprar um produto pronto aqui?</h5>
+      <p class="small">Não. Eu não vendo cápsulas, potes ou produtos. Este guia entrega as receitas exatas para você mandar manipular na farmácia da sua cidade, pelo preço justo. O dinheiro do tratamento vai todo para a farmácia que você escolher — não para mim.</p>
+    </div>
+
+    <div class="pfoot"><span class="brand">Cabelo de Volta · Lidy Capilar</span><span class="num">11</span></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════ CONTRACAPA ═══════════════ -->
+<div class="page back-page" style="background:var(--olive);">
+  <div style="position:absolute; inset:9mm; border:1px solid rgba(221,190,122,.45); pointer-events:none;"></div>
+  <div style="position:absolute; top:0; left:0; right:0; height:7mm; background:linear-gradient(to right, var(--gold), var(--gold-soft), var(--gold));"></div>
+
+  <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:28mm 26mm;">
+
+    <div style="display:flex; align-items:center; gap:14px; margin-bottom:12mm;">
+      <div style="width:60px; height:1px; background:var(--gold-soft);"></div>
+      <div style="width:8px; height:8px; background:var(--gold); transform:rotate(45deg);"></div>
+      <div style="width:60px; height:1px; background:var(--gold-soft);"></div>
+    </div>
+
+    <h2 style="font-family:'Playfair Display',serif; font-style:italic; font-weight:500; font-size:26pt; color:#FDFAF3; max-width:120mm; line-height:1.4; margin-bottom:12mm;">"Seu cabelo tem solução.<br>Eu sei, porque <span style="color:var(--gold-soft);">o meu tinha</span>."</h2>
+
+    <p style="font-size:11pt; font-weight:300; color:rgba(253,250,243,.65); max-width:105mm; text-align:center; line-height:1.8; margin-bottom:6mm;">Quinze anos de luta me ensinaram que não existe milagre instantâneo — mas existe método. E o método certo, aplicado com consistência, muda tudo.</p>
+
+    <p style="font-size:11pt; font-weight:300; color:rgba(253,250,243,.65); max-width:105mm; text-align:center; line-height:1.8; margin-bottom:16mm;">Que daqui a alguns meses, você olhe no espelho e se reconheça de volta.</p>
+
+    <div style="display:inline-block; border:1px solid rgba(221,190,122,.5); padding:14px 40px; margin-bottom:14mm;">
+      <div style="font-size:7.5pt; letter-spacing:.4em; text-transform:uppercase; color:rgba(253,250,243,.5); margin-bottom:4px;">Siga nas redes sociais</div>
+      <div style="font-family:'Playfair Display',serif; font-size:16pt; color:var(--gold-soft); letter-spacing:.06em;">@lidycapilar</div>
+    </div>
+
+    <div class="signature" style="font-size:38pt; color:#FDFAF3;">Lidy Capilar</div>
+
+    <p style="position:absolute; bottom:14mm; left:0; right:0; text-align:center; font-size:7pt; letter-spacing:.25em; text-transform:uppercase; color:rgba(253,250,243,.28); padding:0 20mm; line-height:2;">Este guia é protegido por direitos autorais · Proibida a reprodução ou compartilhamento sem autorização da autora</p>
+  </div>
+
+  <div style="position:absolute; bottom:0; left:0; right:0; height:7mm; background:linear-gradient(to right, var(--gold), var(--gold-soft), var(--gold));"></div>
+</div>
+
+</body>
+</html>
