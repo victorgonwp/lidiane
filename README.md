@@ -1,6 +1,6 @@
-# Raíz Forte — Landing Page
+# Cabelo de Volta em 90 Dias — Landing Page
 
-Landing page do ebook **Raíz Forte**, por Lidy Capilar.
+Landing page do ebook **Cabelo de Volta em 90 Dias**, por Lidy Capilar.
 
 ## Sobre
 
