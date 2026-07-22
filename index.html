@@ -18,6 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lato:ital,wght@0,300;0,400;0,700;1,400&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
   <style>
     :root {
       --olive: #35401F;
@@ -345,10 +346,12 @@
       border: 1px solid var(--line);
     }
 
-    .hero-image-frame img {
+    .hero-image-frame img,
+    .hero-image-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
     .hero-image-decor {
@@ -516,13 +519,22 @@
       align-items: center;
     }
 
+    .solution-mockup {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+    }
+
     .solution-image {
       position: relative;
       border-radius: 8px;
       overflow: hidden;
       box-shadow: 0 16px 48px rgba(53, 64, 31, 0.12);
-      aspect-ratio: 4/5;
-      background: var(--champagne);
+      aspect-ratio: 791 / 1116;
+      background: transparent;
+      max-width: 420px;
     }
 
     .solution-list {
@@ -574,9 +586,16 @@
       position: relative;
       border-radius: 8px;
       overflow: hidden;
-      aspect-ratio: 1/1;
+      aspect-ratio: 3/4;
       box-shadow: 0 16px 48px rgba(53, 64, 31, 0.12);
       background: var(--paper);
+    }
+
+    .about-image-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .about-image::before {
@@ -912,6 +931,150 @@
     .testimonial-card.placeholder-card .placeholder-text {
       text-align: center;
       font-style: normal;
+    }
+
+    .before-after-card {
+      position: relative;
+      padding: 0;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    .before-after-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      aspect-ratio: 3/4;
+    }
+
+    .before-after-label {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--olive);
+      color: var(--gold-soft);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(53, 64, 31, 0.2);
+    }
+
+    /* ── CARROSSEL DE RESULTADOS ── */
+    .results-carousel {
+      padding: 20px 0 50px;
+    }
+
+    .results-carousel .swiper {
+      padding: 20px 10px 50px;
+    }
+
+    .results-carousel .swiper-slide {
+      height: auto;
+      transition: transform 0.3s ease;
+    }
+
+    .result-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(53, 64, 31, 0.08);
+      transition: all 0.3s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .result-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(53, 64, 31, 0.15);
+    }
+
+    .result-card img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .result-card-info {
+      padding: 16px;
+      text-align: center;
+      background: linear-gradient(to bottom, var(--white), var(--paper));
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .result-card-info h4 {
+      font-size: 16px;
+      color: var(--olive);
+      margin-bottom: 4px;
+    }
+
+    .result-card-info p {
+      font-size: 13px;
+      color: var(--ink-soft);
+      margin: 0;
+      text-align: center;
+    }
+
+    .results-carousel .swiper-button-next,
+    .results-carousel .swiper-button-prev {
+      color: var(--gold);
+      width: 44px;
+      height: 44px;
+      background: var(--white);
+      border-radius: 50%;
+      box-shadow: 0 4px 16px rgba(53, 64, 31, 0.15);
+      transition: all 0.3s ease;
+    }
+
+    .results-carousel .swiper-button-next:hover,
+    .results-carousel .swiper-button-prev:hover {
+      background: var(--olive);
+      color: var(--gold-soft);
+    }
+
+    .results-carousel .swiper-button-next:after,
+    .results-carousel .swiper-button-prev:after {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .results-carousel .swiper-pagination-bullet {
+      background: var(--line);
+      opacity: 1;
+      width: 10px;
+      height: 10px;
+    }
+
+    .results-carousel .swiper-pagination-bullet-active {
+      background: var(--gold);
+    }
+
+    .results-hint {
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-soft);
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .results-hint svg {
+      width: 16px;
+      height: 16px;
+      color: var(--gold);
     }
 
     /* ── OFERTA ── */
@@ -1725,12 +1888,7 @@
 
       <div class="hero-image">
         <div class="hero-image-frame">
-          <!-- PLACEHOLDER: Substitua pela foto da Lidy (sugerido 800x1000px) -->
-          <div class="placeholder">
-            <div class="placeholder-icon">L</div>
-            <div class="placeholder-text">Foto da Lidy Capilar</div>
-            <div class="placeholder-size">Sugerido: 800 x 1000 px</div>
-          </div>
+          <img src="Gemini_Generated_Image_dk5qmvdk5qmvdk5q.png" alt="Foto da Lidy Capilar" class="hero-image-img">
         </div>
         <div class="hero-image-decor"></div>
         <div class="hero-image-badge">Por <span>Lidy Capilar</span></div>
@@ -1772,12 +1930,7 @@
     <div class="container">
       <div class="solution-grid">
         <div class="solution-image">
-          <!-- PLACEHOLDER: Substitua por imagem do ebook/mockup (sugerido 800x1000px) -->
-          <div class="placeholder">
-            <div class="placeholder-icon">E</div>
-            <div class="placeholder-text">Mockup do Ebook Cabelo de Volta em 90 Dias</div>
-            <div class="placeholder-size">Sugerido: 800 x 1000 px</div>
-          </div>
+          <img src="capa%20ebook.png" alt="Capa do Ebook Cabelo de Volta em 90 Dias — Por Lidy Capilar" class="solution-mockup">
         </div>
 
         <div class="solution-content">
@@ -1804,12 +1957,7 @@
     <div class="container">
       <div class="about-grid">
         <div class="about-image">
-          <!-- PLACEHOLDER: Substitua por foto da Lidy (sugerido 800x800px) -->
-          <div class="placeholder">
-            <div class="placeholder-icon">L</div>
-            <div class="placeholder-text">Foto da Lidy Capilar</div>
-            <div class="placeholder-size">Sugerido: 800 x 800 px</div>
-          </div>
+          <img src="Gemini_Generated_Image_dk5qmvdk5qmvdk5q.png" alt="Foto da Lidy Capilar" class="about-image-img">
         </div>
 
         <div class="about-content">
@@ -2012,74 +2160,163 @@
       </div>
 
       <div class="testimonials-grid">
-        <div class="testimonial-card placeholder-card">
-          <div class="placeholder">
-            <div class="placeholder-icon">1</div>
-            <div class="placeholder-text">Foto Antes / Depois</div>
-            <div class="placeholder-size">Sugerido: 600 x 800 px</div>
-          </div>
+        <div class="testimonial-card before-after-card">
+          <img src="Mulheres/antes%20e%20depois%201%20(1).jpeg" alt="Antes - cabelo muito fraco" class="before-after-img">
+          <div class="before-after-label">Antes</div>
         </div>
-        <div class="testimonial-card placeholder-card">
-          <div class="placeholder">
-            <div class="placeholder-icon">2</div>
-            <div class="placeholder-text">Foto Antes / Depois</div>
-            <div class="placeholder-size">Sugerido: 600 x 800 px</div>
-          </div>
+        <div class="testimonial-card before-after-card">
+          <img src="Mulheres/antes%20e%20depois%202.jpeg" alt="Durante - cabelo crescendo" class="before-after-img">
+          <div class="before-after-label">2 meses</div>
         </div>
-        <div class="testimonial-card placeholder-card">
-          <div class="placeholder">
-            <div class="placeholder-icon">3</div>
-            <div class="placeholder-text">Foto Antes / Depois</div>
-            <div class="placeholder-size">Sugerido: 600 x 800 px</div>
-          </div>
+        <div class="testimonial-card before-after-card">
+          <img src="Mulheres/antes%20e%20depois%203.jpeg" alt="Depois - cabelo cheio" class="before-after-img">
+          <div class="before-after-label">Depois</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ════════════════════════════════════════ DEPOIMENTOS ════════════════════════════════════════ -->
-  <section class="section" id="depoimentos">
+  <!-- ════════════════════════════════════════ RESULTADOS DAS CLIENTES ════════════════════════════════════════ -->
+  <section class="section results-carousel" id="depoimentos">
     <div class="container">
       <div class="section-header">
         <span class="kicker">O que dizem</span>
-        <h2>Depoimentos</h2>
-        <p class="lead">Espaço reservado para relatos de pessoas que aplicaram o método.</p>
+        <h2>Resultados de quem seguiu</h2>
+        <p class="lead">Mulheres reais que aplicaram o método e transformaram a saúde dos cabelos.</p>
       </div>
 
-      <div class="testimonials-grid">
-        <div class="testimonial-card placeholder-card">
-          <div class="quote-icon">"</div>
-          <p class="placeholder-text">Adicione aqui o primeiro depoimento. Pode ser texto, print de conversa ou vídeo.</p>
-          <div class="author">
-            <div class="author-photo">A</div>
-            <div>
-              <div class="author-name">Nome da Pessoa</div>
-              <div class="author-role">Cidade/Estado</div>
+      <div class="swiper resultsSwiper">
+        <div class="swiper-wrapper">
+
+          <div class="swiper-slide">
+            <div class="result-card">
+              <img src="Mulheres/resultado%201.jpeg" alt="Resultado 1">
+              <div class="result-card-info">
+                <h4>Resultado 1</h4>
+                <p>Cabelo mais forte e com volume</p>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="testimonial-card placeholder-card">
-          <div class="quote-icon">"</div>
-          <p class="placeholder-text">Adicione aqui o segundo depoimento. Pode ser texto, print de conversa ou vídeo.</p>
-          <div class="author">
-            <div class="author-photo">B</div>
-            <div>
-              <div class="author-name">Nome da Pessoa</div>
-              <div class="author-role">Cidade/Estado</div>
+
+          <div class="swiper-slide">
+            <div class="result-card">
+              <img src="Mulheres/resultado%202.jpeg" alt="Resultado 2">
+              <div class="result-card-info">
+                <h4>Resultado 2</h4>
+                <p>Queda reduzida nas primeiras semanas</p>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="testimonial-card placeholder-card">
-          <div class="quote-icon">"</div>
-          <p class="placeholder-text">Adicione aqui o terceiro depoimento. Pode ser texto, print de conversa ou vídeo.</p>
-          <div class="author">
-            <div class="author-photo">C</div>
-            <div>
-              <div class="author-name">Nome da Pessoa</div>
-              <div class="author-role">Cidade/Estado</div>
+
+          <div class="swiper-slide">
+            <div class="result-card">
+              <img src="Mulheres/resultado%203.jpeg" alt="Resultado 3">
+              <div class="result-card-info">
+                <h4>Resultado 3</h4>
+                <p>Raiz fortalecida e fios novos</p>
+              </div>
             </div>
           </div>
+
+          <div class="swiper-slide">
+            <div class="result-card">
+              <img src="Mulheres/resultado%204.jpeg" alt="Resultado 4">
+              <div class="result-card-info">
+                <h4>Resultado 4</h4>
+                <p>Volume de volta em 60 dias</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="result-card">
+              <img src="Mulheres/resultado%205.jpeg" alt="Resultado 5">
+              <div class="result-card-info">
+                <h4>Resultado 5</h4>
+                <p>Cabelo com brilho e elasticidade</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="result-card">
+              <img src="Mulheres/resultado%206.jpeg" alt="Resultado 6">
+              <div class="result-card-info">
+                <h4>Resultado 6</h4>
+                <p>Entradas preenchidas com novos fios</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="result-card">
+              <img src="Mulheres/resultado%207.jpeg" alt="Resultado 7">
+              <div class="result-card-info">
+                <h4>Resultado 7</h4>
+                <p>Transformação após pós-parto</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="result-card">
+              <img src="Mulheres/resultado%208.jpeg" alt="Resultado 8">
+              <div class="result-card-info">
+                <h4>Resultado 8</h4>
+                <p>Recuperação após emagrecimento</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="result-card">
+              <img src="Mulheres/resultado%209.jpeg" alt="Resultado 9">
+              <div class="result-card-info">
+                <h4>Resultado 9</h4>
+                <p>Cabelo resistente e saudável</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="result-card">
+              <img src="Mulheres/resultado%2010.jpeg" alt="Resultado 10">
+              <div class="result-card-info">
+                <h4>Resultado 10</h4>
+                <p>Densidade capilar recuperada</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="result-card">
+              <img src="Mulheres/resultado%2011.jpeg" alt="Resultado 11">
+              <div class="result-card-info">
+                <h4>Resultado 11</h4>
+                <p>Resultado consistente após 3 meses</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="result-card">
+              <img src="Mulheres/resultado%2012.jpeg" alt="Resultado 12">
+              <div class="result-card-info">
+                <h4>Resultado 12</h4>
+                <p>Cabelo cheio e com vida</p>
+              </div>
+            </div>
+          </div>
+
         </div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-pagination"></div>
+      </div>
+
+      <div class="results-hint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        Arraste para o lado para ver mais resultados
       </div>
     </div>
   </section>
@@ -2237,6 +2474,43 @@
       "name": "Lidy Capilar"
     }
   }
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    const resultsSwiper = new Swiper('.resultsSwiper', {
+      slidesPerView: 1.2,
+      spaceBetween: 16,
+      grabCursor: true,
+      loop: true,
+      autoplay: {
+        delay: 4000,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true
+      },
+      pagination: {
+        el: '.swiper-pagination',
+        clickable: true
+      },
+      navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev'
+      },
+      breakpoints: {
+        480: {
+          slidesPerView: 2.2,
+          spaceBetween: 18
+        },
+        768: {
+          slidesPerView: 3.2,
+          spaceBetween: 20
+        },
+        1024: {
+          slidesPerView: 4,
+          spaceBetween: 24
+        }
+      }
+    });
   </script>
 
 </body>
