@@ -120,16 +120,11 @@ body {
     background:
       radial-gradient(ellipse at 100% 0%, rgba(193,154,63,.07) 0%, transparent 55%),
       radial-gradient(ellipse at 0% 100%, rgba(53,64,31,.05) 0%, transparent 50%),
-      linear-gradient(175deg, #FAF4E8 0%, var(--paper) 45%, #EDE4D0 100%) !important;
+      linear-gradient(175deg, #FAF4E8 0%, var(--paper) 45%, #EDE4D0 100%);
   }
 
   .page:last-child {
     page-break-after: auto !important;
-  }
-
-  .page.cover-page,
-  .page.back-page {
-    background: var(--olive) !important;
   }
 
   .page-body {
@@ -274,6 +269,19 @@ body {
 
   .small {
     font-size: 8pt !important;
+  }
+
+  .page.cover-page,
+  .page.back-page {
+    background: #35401F !important;
+    background-color: #35401F !important;
+    background-image: none !important;
+  }
+
+  .page.cover-page *,
+  .page.back-page * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   .no-print { display: none !important; }
@@ -586,7 +594,7 @@ h4.item-title {
 
 
 <!-- ═══════════════ CAPA ═══════════════ -->
-<div class="page cover-page" style="background:var(--olive);">
+<div class="page cover-page" style="background:#35401F;">
   <!-- molduras -->
   <div style="position:absolute; inset:9mm; border:1px solid rgba(221,190,122,.45); pointer-events:none;"></div>
   <div style="position:absolute; inset:11mm; border:1px solid rgba(221,190,122,.18); pointer-events:none;"></div>
@@ -1111,7 +1119,7 @@ h4.item-title {
 
 
 <!-- ═══════════════ CONTRACAPA ═══════════════ -->
-<div class="page back-page" style="background:var(--olive);">
+<div class="page back-page" style="background:#35401F;">
   <div style="position:absolute; inset:9mm; border:1px solid rgba(221,190,122,.45); pointer-events:none;"></div>
   <div style="position:absolute; top:0; left:0; right:0; height:7mm; background:linear-gradient(to right, var(--gold), var(--gold-soft), var(--gold));"></div>
 
