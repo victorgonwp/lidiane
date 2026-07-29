@@ -89,9 +89,189 @@ body {
 }
 
 @media print {
-  body { background: #fff; }
-  .page { margin: 0; box-shadow: none; page-break-after: always; }
-  .no-print { display: none; }
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    width: 210mm !important;
+    font-size: 9pt !important;
+  }
+
+  .page {
+    width: 210mm !important;
+    min-height: 297mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    page-break-after: always !important;
+    page-break-inside: avoid !important;
+    position: relative !important;
+    background:
+      radial-gradient(ellipse at 100% 0%, rgba(193,154,63,.07) 0%, transparent 55%),
+      radial-gradient(ellipse at 0% 100%, rgba(53,64,31,.05) 0%, transparent 50%),
+      linear-gradient(175deg, #FAF4E8 0%, var(--paper) 45%, #EDE4D0 100%) !important;
+  }
+
+  .page:last-child {
+    page-break-after: auto !important;
+  }
+
+  .page-body {
+    padding: 0 14mm 16mm !important;
+  }
+
+  .chapter {
+    padding: 8mm 14mm 6mm !important;
+    margin-bottom: 5mm !important;
+  }
+
+  .chapter h2 {
+    font-size: 24pt !important;
+  }
+
+  .chapter .sub {
+    font-size: 11pt !important;
+  }
+
+  .chapter .kicker {
+    font-size: 6.5pt !important;
+    margin-bottom: 6px !important;
+  }
+
+  .chapter-num {
+    font-size: 40pt !important;
+  }
+
+  p, li, td {
+    font-size: 9pt !important;
+    line-height: 1.5 !important;
+  }
+
+  p {
+    margin-bottom: 6px !important;
+  }
+
+  .lead {
+    font-size: 11pt !important;
+    line-height: 1.5 !important;
+    margin-bottom: 10px !important;
+  }
+
+  .box, .box-warn, .box-dark {
+    page-break-inside: avoid !important;
+    margin: 8px 0 !important;
+    padding: 10px 14px !important;
+  }
+
+  .box-title {
+    font-size: 12pt !important;
+  }
+
+  .card {
+    page-break-inside: avoid !important;
+    padding: 12px 14px !important;
+  }
+
+  .cards {
+    page-break-inside: avoid !important;
+    gap: 10px !important;
+  }
+
+  .card h4 {
+    font-size: 12pt !important;
+  }
+
+  .card-label {
+    font-size: 6.5pt !important;
+    margin-bottom: 6px !important;
+  }
+
+  .ftable {
+    page-break-inside: avoid !important;
+    font-size: 7pt !important;
+  }
+
+  .ftable thead th,
+  .ftable tbody td {
+    padding: 4px 6px !important;
+  }
+
+  .gold-list li {
+    page-break-inside: avoid !important;
+    padding: 6px 8px 6px 24px !important;
+    margin-bottom: 3px !important;
+  }
+
+  .gold-list li::before {
+    top: 14px !important;
+  }
+
+  .step {
+    page-break-inside: avoid !important;
+    margin-bottom: 8px !important;
+  }
+
+  .step-n {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 12pt !important;
+  }
+
+  .tl {
+    page-break-inside: avoid !important;
+  }
+
+  .tl-item {
+    padding-bottom: 10px !important;
+  }
+
+  .tl-item .tl-month {
+    font-size: 13pt !important;
+  }
+
+  .faq {
+    page-break-inside: avoid !important;
+    padding: 8px 0 !important;
+  }
+
+  .faq h5 {
+    font-size: 11pt !important;
+  }
+
+  .faq p {
+    font-size: 8.5pt !important;
+  }
+
+  .pfoot {
+    padding-top: 6px !important;
+  }
+
+  .pfoot .brand,
+  .pfoot .num {
+    font-size: 6.5pt !important;
+  }
+
+  .item-title,
+  h4.item-title {
+    font-size: 11pt !important;
+  }
+
+  .small {
+    font-size: 8pt !important;
+  }
+
+  .no-print { display: none !important; }
 }
 
 /* ── ABERTURA DE CAPÍTULO (idêntica em todas as páginas) ── */
@@ -422,7 +602,7 @@ h4.item-title {
 
     <h1 style="font-family:'Playfair Display',serif; font-weight:700; font-size:54pt; line-height:1.05; color:#FDFAF3; margin-bottom:2mm;">CABELO<br><span style="color:var(--gold-soft);">DE VOLTA</span></h1>
 
-    <p style="font-family:'Playfair Display',serif; font-style:italic; font-size:22pt; color:var(--gold-soft); margin-bottom:10mm;">em 90 dias</p>
+    <p style="font-family:'Playfair Display',serif; font-style:italic; font-size:22pt; color:var(--gold-soft); margin-top:4mm; margin-bottom:10mm;">em 90 dias</p>
 
     <p style="font-family:'Playfair Display',serif; font-style:italic; font-size:15pt; color:rgba(253,250,243,.78); max-width:110mm; line-height:1.55; text-align:center; margin-bottom:22mm;">O método de duas fórmulas que parou a minha queda — e pode parar a sua.</p>
 
